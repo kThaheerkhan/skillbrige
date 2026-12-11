@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkillBridge – Student Internship Finder</title>
+<meta name="claude:search" content="SkillBridge is an internship finder for engineering students. Pick your skills to see a match percentage on every listing, track applications from saved to offer, and see which skills to learn next. Works like a job board with a Kanban-style application tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4fb;--surface:#fff;--ink:#14183a;--muted:#5b6082;--line:#dfe3f3;--brand:#3a3ad6;--brand-ink:#fff;--soft:#e8e9ff;--hot:#ffc83d;--ok:#0f7a58;--okbg:#dff5ec;--warn:#a3430a;--warnbg:#ffe9d6;
+--head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1124;--surface:#171b36;--ink:#eef0ff;--muted:#a3a9cf;--line:#2a3058;--brand:#8c8cff;--brand-ink:#0e1124;--soft:#262b55;--ok:#5ee0b0;--okbg:#12362b;--warn:#ffb98a;--warnbg:#3a2314}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1124;--surface:#171b36;--ink:#eef0ff;--muted:#a3a9cf;--line:#2a3058;--brand:#8c8cff;--brand-ink:#0e1124;--soft:#262b55;--ok:#5ee0b0;--okbg:#12362b;--warn:#ffb98a;--warnbg:#3a2314}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font:800 1.3rem var(--head);display:flex;align-items:center;gap:8px;margin-right:auto}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:1rem}
+nav{display:flex;gap:4px}
+nav button{border:0;background:none;padding:8px 14px;border-radius:99px;font-weight:600;color:var(--muted);display:flex;gap:6px;align-items:center}
+nav button[aria-current=page]{background:var(--soft);color:var(--brand)}
+nav .ic{display:none}
+nav .n{background:var(--hot);color:#14183a;border-radius:99px;font-size:.75rem;padding:0 7px;font-weight:700}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;background:var(--brand);color:var(--brand-ink);text-decoration:none;display:inline-block;text-align:center}
+.btn.alt{background:var(--soft);color:var(--brand)}
+.btn.sm{padding:6px 12px;font-size:.88rem}
+.btn.danger{background:var(--warnbg);color:var(--warn)}
+.view{display:none;padding:28px 0 60px}.view.on{display:block}
+.hero{display:grid;gap:18px;padding:8px 0 22px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;max-width:15ch}
+.hero p{margin:0;color:var(--muted);max-width:52ch}
+.picker{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.picker h3{font-size:1.05rem;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 13px;font-weight:600;font-size:.92rem}
+.chip.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.live{margin-top:12px;font-weight:600;color:var(--ok)}
+.tools{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:8px 0 18px}
+.tools input,.tools select,.form input,.form select,.form textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card.closed{opacity:.6}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{font-size:1.2rem;font-weight:600}
+.co{color:var(--muted);font-size:.92rem}
+.ring{--p:0;flex:none;width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:42px;height:42px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:.85rem}
+.ring.none{background:var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:.85rem;color:var(--muted)}
+.tag{background:var(--soft);color:var(--brand);border-radius:8px;padding:2px 9px;font-size:.8rem;font-weight:600}
+.tag.have{background:var(--okbg);color:var(--ok)}
+.tag.due{background:var(--warnbg);color:var(--warn)}
+.tag.plain{background:var(--bg);color:var(--muted)}
+.foot{margin-top:auto;display:flex;gap:8px;align-items:center}
+.foot .btn{flex:1}
+.heart{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;width:42px;height:40px;font-size:1.1rem}
+.heart.on{color:#e0245e;border-color:#e0245e}
+.note{color:var(--muted);font-size:.85rem;margin-top:22px}
+.empty{text-align:center;padding:40px 10px;color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
+.col{background:var(--soft);border-radius:16px;padding:12px;min-height:120px}
+.col h3{font-size:1rem;margin-bottom:10px;display:flex;justify-content:space-between}
+.mini{background:var(--surface);border-radius:12px;padding:12px;margin-bottom:10px;display:grid;gap:8px}
+.mini strong{font-family:var(--head)}
+.mini select{padding:6px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel h2{font-size:1.4rem;margin-bottom:12px}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bar{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;margin-bottom:8px;font-size:.92rem}
+.bar i{display:block;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i u{display:block;height:100%;background:var(--brand);text-decoration:none}
+.bar.have i u{background:var(--ok)}
+.bar button{border:0;background:none;color:var(--brand);font-weight:700}
+dialog{border:0;border-radius:22px;padding:24px;max-width:560px;width:calc(100% - 28px);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(10,12,30,.6)}
+.x{float:right;border:0;background:var(--soft);color:var(--brand);width:36px;height:36px;border-radius:50%;font-size:1.3rem}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.facts div{background:var(--bg);border-radius:12px;padding:10px;font-size:.92rem}
+.facts small{display:block;color:var(--muted)}
+.learn{display:grid;gap:6px;margin:8px 0 14px}
+.learn div{display:flex;justify-content:space-between;gap:10px;background:var(--warnbg);border-radius:10px;padding:8px 12px;font-size:.9rem}
+.learn a{color:var(--brand);font-weight:700;margin-left:8px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:60;font-weight:600;max-width:90%}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:860px){.board{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.tools label:first-child{grid-column:1/-1}}
+@media (max-width:640px){
+ body{padding-bottom:76px}
+ header .wrap{height:54px}
+ nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:40}
+ nav button{flex-direction:column;gap:0;font-size:.74rem;padding:4px 10px;border-radius:12px}
+ nav .ic{display:block;font-size:1.25rem}
+ .board{grid-template-columns:1fr}.f2{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><span class="mark">S</span>SkillBridge</div>
+ <nav id="nav">
+  <button data-view="discover" aria-current="page"><span class="ic">🔎</span>Discover</button>
+  <button data-view="tracker"><span class="ic">📋</span>Tracker <span class="n" id="trkN">0</span></button>
+  <button data-view="profile"><span class="ic">🎯</span>My skills</button>
+  <button data-view="admin"><span class="ic">🛠</span>Admin</button>
+ </nav>
+</div></header>
+
+<main class="wrap">
+<section class="view on" id="v-discover">
+ <div class="hero">
+  <h1>Tap your skills. See where you fit.</h1>
+  <p>Every internship shows how well it matches what you already know, what you still need, and how many days are left to apply.</p>
+  <div class="picker"><h3>What can you do today?</h3><div class="chips" id="heroChips"></div><div class="live" id="live"></div></div>
+ </div>
+ <div class="tools">
+  <label><input id="q" type="search" placeholder="Search role, company or skill" aria-label="Search"></label>
+  <label><select id="fDomain" aria-label="Domain"></select></label>
+  <label><select id="fMode" aria-label="Work mode"><option value="">Any mode</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select></label>
+  <label><select id="fSort" aria-label="Sort"><option value="match">Best match</option><option value="due">Closing soon</option></select></label>
+ </div>
+ <div class="grid" id="grid"></div>
+ <div class="empty" id="none" hidden><h3>No internships match</h3><p>Clear a filter or search for a different skill.</p></div>
+ <p class="note">Listings are sample data for this college project. Check the official site before applying or sharing personal details.</p>
+</section>
+
+<section class="view" id="v-tracker">
+ <h2 style="font-size:2rem;margin-bottom:6px">Application tracker</h2>
+ <p class="co" style="margin:0 0 18px">Save a role, then move it along as you apply and interview. Everything stays on this device.</p>
+ <div class="board" id="board"></div>
+</section>
+
+<section class="view" id="v-profile">
+ <div class="two">
+  <div class="panel"><h2>My profile</h2>
+   <div class="form">
+    <label>Name<input id="pName" placeholder="Your name"></label>
+    <div class="f2"><label>Branch<select id="pBranch"><option value="">Choose</option><option>CSE</option><option>ISE</option><option>ECE</option><option>EEE</option><option>Mechanical</option><option>Civil</option><option>Other</option></select></label>
+    <label>Semester<select id="pSem"><option value="">Choose</option></select></label></div>
+    <label>Add your own skill<span style="display:flex;gap:8px"><input id="pNew" placeholder="e.g. Docker"><button class="btn" id="pAdd" type="button">Add</button></span></label>
+   </div>
+   <h3 style="font-size:1.05rem;margin:18px 0 10px">Skills I have</h3><div class="chips" id="pChips"></div>
+  </div>
+  <div class="panel"><h2>Skills in demand</h2><p class="co" style="margin-top:0">Counted across all open listings. Tap a skill to mark it as learned.</p><div id="gap"></div></div>
+ </div>
+</section>
+
+<section class="view" id="v-admin">
+ <div class="two">
+  <div class="panel"><h2 id="aTitle">Add an internship</h2>
+   <form class="form" id="aForm">
+    <label>Title<input id="aT" required placeholder="Frontend Developer Intern"></label>
+    <div class="f2"><label>Company<input id="aC" required></label><label>Domain<input id="aD" required placeholder="Web Development"></label></div>
+    <div class="f2"><label>Location<input id="aL" required placeholder="Remote / Bengaluru"></label><label>Work mode<select id="aM"><option>Remote</option><option>Hybrid</option><option>On-site</option></select></label></div>
+    <div class="f2"><label>Duration<input id="aU" required placeholder="8 weeks"></label><label>Stipend<input id="aS" placeholder="Unpaid"></label></div>
+    <div class="f2"><label>Last date to apply<input id="aDt" type="date" required></label><label>Eligibility<input id="aE" placeholder="Any branch, 3rd sem+"></label></div>
+    <label>Required skills (comma separated)<input id="aK" placeholder="HTML, CSS, Git"></label>
+    <label>Description<textarea id="aX" rows="3" required></textarea></label>
+    <label>Official application URL<input id="aUrl" type="url" placeholder="https://"></label>
+    <button class="btn" type="submit">Publish listing</button>
+   </form>
+   <p class="note">Prototype note: there is no secure login yet, and added listings live only in this browser. The next stage is Firebase Authentication and Firestore.</p>
+  </div>
+  <div class="panel"><h2>Your added listings</h2><div id="aList"></div></div>
+ </div>
+</section>
+</main>
+
+<dialog id="dlg"><button class="x" id="dx" aria-label="Close">×</button><div id="dBody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mem={};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):(k in mem?mem[k]:d)}catch(e){return k in mem?mem[k]:d}},
+ set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const DAY=864e5;
+const t0=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const SEED=[
+["s1","Frontend Developer Intern","BrightWeb Studio","Web Development","Remote","Remote","8 weeks","₹5,000 / month",["HTML","CSS","JavaScript","Git"],"Any branch, 2nd year onward",9,"https://internshala.com/","Build responsive pages with a small team and ship real features using HTML, CSS and JavaScript."],
+["s2","Data Analyst Intern","Insight Labs","Data Science","Bengaluru","Hybrid","10 weeks","₹8,000 / month",["Python","Excel","SQL"],"CSE, ISE, ECE",14,"https://internshala.com/","Clean datasets, prepare weekly reports and build simple dashboards for the product team."],
+["s3","UI/UX Design Intern","PixelCraft","Design","Remote","Remote","6 weeks","Unpaid",["Figma","Wireframing","User research"],"Any branch",5,"https://www.figma.com/","Learn how to interview users, sketch wireframes and design app screens for a portfolio project."],
+["s4","Cybersecurity Trainee","SecurePath Learning","Cybersecurity","Online","Remote","4 weeks","Training programme",["Networking","Linux","Security basics"],"CSE, ISE, ECE",20,"https://internship.aicte-india.org/","Intro programme on online safety, networking and security fundamentals. Confirm any fees with the provider."],
+["s5","Web Development Apprentice","CodeNest","Web Development","Bengaluru","On-site","12 weeks","₹6,000 / month",["HTML","CSS","Git"],"Any branch",3,"https://internshala.com/","Fix UI issues, support website tasks and learn team workflow with Git."],
+["s6","Python and AI Intern","LearnSphere","Data Science","Remote","Remote","8 weeks","Unpaid",["Python","Machine learning","Problem solving"],"CSE, ISE, 3rd sem+",30,"https://www.python.org/about/gettingstarted/","Guided Python exercises and a beginner machine-learning mini project."],
+["s7","Embedded Firmware Intern","CircuitLeaf","Embedded and IoT","Bengaluru","Hybrid","10 weeks","₹7,000 / month",["C","Arduino","Debugging","Electronics"],"ECE, EEE, ISE",12,"https://internship.aicte-india.org/","Write and test firmware for low-power sensor boards."],
+["s8","Content and Social Media Intern","GrowthNote","Marketing","Remote","Remote","6 weeks","₹3,000 / month",["Writing","Canva","Communication"],"Any branch",7,"https://internshala.com/","Draft posts, design simple graphics and track what content students engage with."],
+["s9","Java Backend Intern","StackForge","Backend","Bengaluru","On-site","12 weeks","₹10,000 / month",["Java","SQL","Git","REST APIs"],"CSE, ISE, 4th sem+",17,"https://internshala.com/","Build REST endpoints, write queries and review code with a mentor."],
+["s10","Android App Intern","AppSprout","Mobile","Remote","Remote","8 weeks","₹6,000 / month",["Kotlin","Android","Git"],"CSE, ISE",25,"https://developer.android.com/courses","Develop screens and fix bugs in a student-focused Android app."]
+].map(a=>({id:a[0],title:a[1],company:a[2],domain:a[3],loc:a[4],mode:a[5],dur:a[6],stipend:a[7],skills:a[8],elig:a[9],dl:a[10],url:a[11],desc:a[12]}));
+const LEARN="https://www.freecodecamp.org/news/search/?query=",MSL="https://learn.microsoft.com/en-us/search/?terms=";
+const STAT=["Saved","Applied","Interview","Offer"];
+let custom=store.get("sb_custom",[]),hidden=store.get("sb_hidden",[]),profile=store.get("sb_profile",{name:"",branch:"",sem:"",skills:[]}),trk=store.get("sb_trk",{});
+const all=()=>[...custom,...SEED.filter(i=>!hidden.includes(i.id))];
+const dueOf=i=>i.date?new Date(i.date+"T00:00:00").getTime():t0()+i.dl*DAY;
+const left=i=>Math.round((dueOf(i)-t0())/DAY);
+const find=id=>all().find(i=>i.id===id);
+const have=()=>new Set(profile.skills.map(s=>s.toLowerCase()));
+function match(i){const h=have();if(!h.size||!i.skills.length)return null;const got=i.skills.filter(s=>h.has(s.toLowerCase()));return{pct:Math.round(got.length/i.skills.length*100),got,miss:i.skills.filter(s=>!h.has(s.toLowerCase()))}}
+function dueTag(i){const d=left(i);if(d<0)return'<span class="tag plain">Closed</span>';if(d===0)return'<span class="tag due">Last day</span>';return`<span class="tag ${d<=7?"due":"plain"}">${d} day${d===1?"":"s"} left</span>`}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2400)}
+function demand(){const m={};all().filter(i=>left(i)>=0).forEach(i=>i.skills.forEach(s=>{const k=s.toLowerCase();m[k]=m[k]||{name:s,n:0};m[k].n++}));return Object.values(m).sort((a,b)=>b.n-a.n)}
+function skillPool(){const s=new Map();demand().forEach(d=>s.set(d.name.toLowerCase(),d.name));profile.skills.forEach(x=>s.set(x.toLowerCase(),x));return[...s.values()]}
+const chipHTML=(arr)=>{const h=have();return arr.map(s=>`<button type="button" class="chip ${h.has(s.toLowerCase())?"on":""}" data-skill="${esc(s)}" aria-pressed="${h.has(s.toLowerCase())}">${esc(s)}</button>`).join("")};
+function toggleSkill(s){const k=s.toLowerCase(),i=profile.skills.findIndex(x=>x.toLowerCase()===k);if(i>=0)profile.skills.splice(i,1);else profile.skills.push(s);store.set("sb_profile",profile);render()}
+
+function renderCards(){
+ const q=$("q").value.trim().toLowerCase(),dm=$("fDomain").value,md=$("fMode").value,so=$("fSort").value;
+ let items=all().filter(i=>(!q||[i.title,i.company,i.domain,i.loc,...i.skills].join(" ").toLowerCase().includes(q))&&(!dm||i.domain===dm)&&(!md||i.mode===md));
+ items.sort((a,b)=>{const ca=left(a)<0,cb=left(b)<0;if(ca!==cb)return ca?1:-1;if(so==="due")return left(a)-left(b);return((match(b)||{pct:-1}).pct)-((match(a)||{pct:-1}).pct)||left(a)-left(b)});
+ $("grid").innerHTML=items.map(i=>{const m=match(i),sv=!!trk[i.id];
+  const tags=i.skills.map(s=>`<span class="tag ${m&&m.got.includes(s)?"have":""}">${esc(s)}</span>`).join("");
+  return`<article class="card ${left(i)<0?"closed":""}"><div class="row"><div><h3>${esc(i.title)}</h3><div class="co">${esc(i.company)}</div></div>
+  ${m?`<div class="ring" style="--p:${m.pct}" title="Skill match"><b>${m.pct}%</b></div>`:`<div class="ring none" title="Pick skills to see your match"><b>?</b></div>`}</div>
+  <div class="meta"><span>📍 ${esc(i.loc)}</span><span>⏱ ${esc(i.dur)}</span><span>💼 ${esc(i.mode)}</span><span>💰 ${esc(i.stipend||"Not specified")}</span></div>
+  <div class="chips" style="gap:6px">${tags}</div><div>${dueTag(i)}</div>
+  <div class="foot"><button class="btn alt" data-open="${esc(i.id)}">View details</button><button class="heart ${sv?"on":""}" data-save="${esc(i.id)}" aria-label="${sv?"Remove from tracker":"Save"} ${esc(i.title)}">${sv?"♥":"♡"}</button></div></article>`}).join("");
+ $("none").hidden=items.length>0;
+}
+function renderHero(){
+ $("heroChips").innerHTML=chipHTML(skillPool().slice(0,14));
+ const n=all().filter(i=>left(i)>=0&&(match(i)||{pct:0}).pct>=50).length;
+ $("live").textContent=profile.skills.length?`${n} open listing${n===1?"":"s"} match you at 50% or more.`:"Pick a few skills and the matches appear on every card.";
+}
+function renderDomains(){const cur=$("fDomain").value,d=[...new Set(all().map(i=>i.domain))].sort();
+ $("fDomain").innerHTML='<option value="">All domains</option>'+d.map(x=>`<option>${esc(x)}</option>`).join("");$("fDomain").value=d.includes(cur)?cur:""}
+function renderTracker(){
+ $("trkN").textContent=Object.keys(trk).filter(id=>find(id)).length;
+ $("board").innerHTML=STAT.map(s=>{const rows=Object.keys(trk).filter(id=>trk[id]===s&&find(id));
+  return`<div class="col"><h3>${s}<span class="tag">${rows.length}</span></h3>${rows.map(id=>{const i=find(id);
+   return`<div class="mini"><strong>${esc(i.title)}</strong><span class="co">${esc(i.company)}</span>${dueTag(i)}
+   <select data-move="${esc(id)}" aria-label="Move ${esc(i.title)}">${STAT.map(x=>`<option ${x===s?"selected":""}>${x}</option>`).join("")}</select>
+   <span style="display:flex;gap:6px"><button class="btn alt sm" data-open="${esc(id)}">Details</button><button class="btn danger sm" data-rm="${esc(id)}">Remove</button></span></div>`}).join("")||'<p class="co" style="margin:0">Nothing here yet.</p>'}</div>`}).join("");
+}
+function renderProfile(){
+ $("pName").value=profile.name;$("pBranch").value=profile.branch;$("pSem").value=profile.sem;
+ $("pChips").innerHTML=chipHTML(skillPool());
+ const d=demand(),mx=d[0]?d[0].n:1,h=have();
+ $("gap").innerHTML=d.map(x=>{const g=h.has(x.name.toLowerCase());return`<div class="bar ${g?"have":""}"><span>${esc(x.name)}</span><i><u style="width:${x.n/mx*100}%"></u></i><button data-skill="${esc(x.name)}">${g?"✓ Have":"Learned?"}</button></div>`}).join("")||'<p class="co">No open listings.</p>';
+}
+function renderAdmin(){$("aList").innerHTML=custom.map(i=>`<div class="mini"><strong>${esc(i.title)}</strong><span class="co">${esc(i.company)} · ${esc(i.domain)}</span><span><button class="btn danger sm" data-del="${esc(i.id)}">Delete</button></span></div>`).join("")||'<p class="co">Listings you add appear here. The sample listings stay on Discover.</p>'}
+function render(){renderDomains();renderHero();renderCards();renderTracker();renderProfile();renderAdmin()}
+
+function openDetails(id){
+ const i=find(id);if(!i)return;const m=match(i),url=/^https:\/\//i.test(i.url||"")?i.url:"";
+ const miss=m?m.miss:i.skills;
+ $("dBody").innerHTML=`<span class="tag">${esc(i.domain)}</span><h2 style="font-size:1.7rem;margin:8px 0 2px">${esc(i.title)}</h2><div class="co">${esc(i.company)} ${dueTag(i)}</div>
+ <p>${esc(i.desc)}</p>
+ <div class="facts"><div><small>Location</small>${esc(i.loc)} (${esc(i.mode)})</div><div><small>Duration</small>${esc(i.dur)}</div><div><small>Stipend</small>${esc(i.stipend||"Not specified")}</div><div><small>Eligibility</small>${esc(i.elig||"Check official page")}</div></div>
+ ${m?`<p><strong>${m.pct}% match.</strong> ${miss.length?"Close these gaps to improve it:":"You have every listed skill."}</p>`:'<p><strong>Skills needed.</strong> Add yours in My skills to see your match.</p>'}
+ <div class="learn">${miss.map(s=>`<div><span>${esc(s)}</span><span><a href="${LEARN}${encodeURIComponent(s)}" target="_blank" rel="noopener">freeCodeCamp</a><a href="${MSL}${encodeURIComponent(s)}" target="_blank" rel="noopener">Microsoft Learn</a></span></div>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">${url?`<a class="btn" style="flex:1" href="${esc(url)}" target="_blank" rel="noopener" data-applied="${esc(id)}">Apply on official site</a>`:'<span class="co">No application link added.</span>'}
+ <button class="btn alt" data-save="${esc(id)}" data-keep="1">${trk[id]?"♥ In tracker":"♡ Save"}</button></div>
+ <p class="note">Applying opens the official page and marks this role as Applied in your tracker. Verify the listing before sharing personal details.</p>`;
+ $("dlg").showModal();
+}
+function toggleSave(id,keep){if(trk[id]){delete trk[id];toast("Removed from tracker.")}else{trk[id]="Saved";toast("Saved to your tracker.")}store.set("sb_trk",trk);render();if(keep)openDetails(id)}
+
+document.addEventListener("click",e=>{
+ const g=s=>e.target.closest(s);let el;
+ if(el=g("[data-skill]"))toggleSkill(el.dataset.skill);
+ else if(el=g("[data-applied]")){trk[el.dataset.applied]="Applied";store.set("sb_trk",trk);render();toast("Marked as Applied. Update it in Tracker.")}
+ else if(el=g("[data-save]"))toggleSave(el.dataset.save,el.dataset.keep);
+ else if(el=g("[data-open]"))openDetails(el.dataset.open);
+ else if(el=g("[data-rm]")){delete trk[el.dataset.rm];store.set("sb_trk",trk);render()}
+ else if(el=g("[data-del]")){const id=el.dataset.del;custom=custom.filter(x=>x.id!==id);delete trk[id];store.set("sb_custom",custom);store.set("sb_trk",trk);render();toast("Listing deleted.")}
+ else if(el=g("[data-view]"))show(el.dataset.view);
+ if(e.target===$("dlg"))$("dlg").close();
+});
+$("dx").onclick=()=>$("dlg").close();
+document.addEventListener("change",e=>{const m=e.target.dataset&&e.target.dataset.move;if(m){trk[m]=e.target.value;store.set("sb_trk",trk);render()}});
+["q","fDomain","fMode","fSort"].forEach(id=>$(id).addEventListener("input",renderCards));
+for(let n=1;n<=8;n++)$("pSem").insertAdjacentHTML("beforeend",`<option>${n}</option>`);
+["pName","pBranch","pSem"].forEach(id=>$(id).addEventListener("change",()=>{profile.name=$("pName").value.trim();profile.branch=$("pBranch").value;profile.sem=$("pSem").value;store.set("sb_profile",profile);toast("Profile saved.")}));
+$("pAdd").onclick=()=>{const v=$("pNew").value.trim();if(!v)return;if(!have().has(v.toLowerCase()))profile.skills.push(v);$("pNew").value="";store.set("sb_profile",profile);render()};
+$("pNew").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("pAdd").click()}});
+$("aForm").addEventListener("submit",e=>{e.preventDefault();
+ const url=$("aUrl").value.trim();if(url&&!/^https:\/\//i.test(url)){toast("Use an https:// link.");return}
+ custom.unshift({id:"c"+Date.now(),title:$("aT").value.trim(),company:$("aC").value.trim(),domain:$("aD").value.trim(),loc:$("aL").value.trim(),mode:$("aM").value,dur:$("aU").value.trim(),stipend:$("aS").value.trim()||"Not specified",date:$("aDt").value,elig:$("aE").value.trim(),skills:$("aK").value.split(",").map(s=>s.trim()).filter(Boolean),desc:$("aX").value.trim(),url});
+ store.set("sb_custom",custom);e.target.reset();render();toast("Listing published.")});
+function show(v){document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+ document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.view===v?"page":"false"));
+ if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);window.scrollTo(0,0)}
+const h=location.hash.slice(1);show(["discover","tracker","profile","admin"].includes(h)?h:"discover");
+render();
+</script>
+</body>
+</html>
